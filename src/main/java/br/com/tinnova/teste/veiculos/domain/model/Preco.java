@@ -10,8 +10,7 @@ import java.math.BigDecimal;
 @Embeddable
 public class Preco {
 
-
-    @Column(name = "preco", nullable = false, precision = 19, scale = 2)
+    @Column(name = "preco", nullable = false)
     private BigDecimal valor;
 
     @Transient
@@ -21,5 +20,24 @@ public class Preco {
         if (valor.compareTo(BigDecimal.ZERO) <= 0) throw new IllegalArgumentException("Valor não pode ser menor ou igual a zero");
         this.valor = valor;
         this.tipoMoeda = moeda;
+    }
+
+    public Preco() {
+    }
+
+    public BigDecimal getValor() {
+        return valor;
+    }
+
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
+    }
+
+    public TipoMoedaEnum getTipoMoeda() {
+        return tipoMoeda;
+    }
+
+    public void setTipoMoeda(TipoMoedaEnum tipoMoeda) {
+        this.tipoMoeda = tipoMoeda;
     }
 }

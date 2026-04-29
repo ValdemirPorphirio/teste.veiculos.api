@@ -6,5 +6,4 @@ import java.util.List;
 
 public interface VeiculosRepositoryPersistence extends JpaRepository<VeiculoEntity, Long> {
     List<VeiculoEntity> findByMarcaAndAnoAndCor(String marca, Integer ano, String cor);
-
 }

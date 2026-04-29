@@ -8,6 +8,6 @@ public interface VeiculoRepository {
 
     List<Veiculo> retornaTodosOsVeiculos();
     List<Veiculo> retornaVeiculosConformeParametros(String marca, Integer ano, String cor);
-
-
+    Veiculo adicionaVeiculo(Veiculo veiculo);
+    void removeVeiculoCadastrado(Long id);
 }

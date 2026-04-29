@@ -2,6 +2,8 @@ package br.com.tinnova.teste.veiculos.api.controller;
 
 import br.com.tinnova.teste.veiculos.domain.model.Veiculo;
 import br.com.tinnova.teste.veiculos.domain.repository.VeiculoRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -52,8 +54,12 @@ public class VeiculosController {
 
     //Somente Admin
     @PostMapping
-    public String cadastraVeiculo(@RequestBody Veiculo veiculo) {
-        return null;
+    @ResponseStatus(HttpStatus.CREATED)
+    public VeiculoDto adicionaVeiculo(@RequestBody VeiculoDto dto) {
+        Veiculo veiculoDomain = mapper.toDomain(dto);
+        veiculoDomain.setAtivo(true);
+        Veiculo veiculoAdicionado = repository.adicionaVeiculo(veiculoDomain);
+        return mapper.toDto(veiculoAdicionado);
     }
 
     @PutMapping
@@ -66,8 +72,9 @@ public class VeiculosController {
         return null;
     }
 
-    @DeleteMapping
-    public String removeVeiculoCadastrado(@PathVariable("id") Long id) {
-        return null;
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> removeVeiculoCadastrado(@PathVariable("id") Long id) {
+        repository.removeVeiculoCadastrado(id);
+        return ResponseEntity.noContent().build();
     }
 }

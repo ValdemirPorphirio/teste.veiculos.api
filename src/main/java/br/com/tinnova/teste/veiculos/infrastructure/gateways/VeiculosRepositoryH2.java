@@ -30,12 +30,31 @@ public class VeiculosRepositoryH2 implements VeiculoRepository {
         return transformarEntidadeEmDominio(listaEntidadesDeVeiculos);
     }
 
+    @Override
+    public Veiculo adicionaVeiculo(Veiculo veiculo) {
+        VeiculoEntity entity = mapper.toEntity(veiculo);
+        VeiculoEntity entitySalvo = repository.save(entity);
+        return mapper.toDomain(entitySalvo);
+    }
 
+    @Override
+    public void removeVeiculoCadastrado(Long id) {
+        VeiculoEntity veiculoEntity = repository.findById(id).orElseThrow();
+        veiculoEntity.setAtivo(false);
+        repository.save(veiculoEntity);
+    }
 
     private List<Veiculo> transformarEntidadeEmDominio(List<VeiculoEntity> listaEntidadesDeVeiculos) {
         return listaEntidadesDeVeiculos
                 .stream()
-                .map(mapper :: toDomain)
+                .map(mapper::toDomain)
+                .collect(Collectors.toList());
+    }
+
+    private List<VeiculoEntity> transformarDominioEmEntidade(List<Veiculo> listaDeVeiculos) {
+        return listaDeVeiculos
+                .stream()
+                .map(mapper::toEntity)
                 .collect(Collectors.toList());
     }
 }

@@ -19,17 +19,22 @@ public class VeiculoEntity {
     private String cor;
     private Integer ano;
 
+    @Column(name="in_ativo")
+    private Boolean ativo;
+
     @Embedded
     private Preco preco;
 
     public VeiculoEntity() {
     }
 
-    public VeiculoEntity(String marca, String cor, Integer ano, Preco preco, String placa) {
+    public VeiculoEntity(Long id, String placa, String marca, String cor, Integer ano, Preco preco, Boolean ativo) {
+        this.id = id;
+        this.placa = placa;
         this.marca = marca;
         this.cor = cor;
         this.ano = ano;
         this.preco = preco;
-        this.placa = placa;
+        this.ativo = ativo;
     }
 }
